@@ -54,8 +54,11 @@
                       {% trans "No date provided" %}
                     {% endif %}
                   </div>
-                  {% if entry.notes %}<p class="mt-1 text-xs text-gray-300 italic break-words line-clamp-3"
-   title="{{ entry.notes }}">"{{ entry.notes|linebreaksbr }}"</p>{% endif %}
+                  {% if entry.notes %}
+                    <div class="mt-1 max-h-[4.5rem] overflow-y-auto break-words prose prose-sm prose-invert max-w-none notes-content">
+                      {{ entry.notes|render_markdown }}
+                    </div>
+                  {% endif %}
                 </div>
                 <form class="shrink-0"
                       hx-post="{% url 'media_delete' %}?next={{ request.path }}"
@@ -120,6 +123,7 @@
                     rows="3"
                     name="notes"
                     placeholder="{% trans 'Add any notes or comments...' %}"></textarea>
+          {% include "app/components/markdown_hint.html" %}
         </div>
 
         {# Submit Area #}
